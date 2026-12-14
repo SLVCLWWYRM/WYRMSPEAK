@@ -54,6 +54,15 @@ PHONEME_TAB *phoneme_tab[N_PHONEME_TAB];
 
 static unsigned short *phoneme_index = NULL;
 static char *phondata_ptr = NULL;
+
+// WYRMSPEAK: DOS keeps 8.3 file names, so two data files get short names there.
+#if defined(PLATFORM_DOS)
+#define PHONINDEX_FILE "phonindx"
+#define INTONATIONS_FILE "intonati"
+#else
+#define PHONINDEX_FILE "phonindex"
+#define INTONATIONS_FILE "intonations"
+#endif
 unsigned char *wavefile_data = NULL;
 static unsigned char *phoneme_tab_data = NULL;
 
@@ -122,11 +131,11 @@ espeak_ng_STATUS LoadPhData(int *srate, espeak_ng_ERROR_CONTEXT *context)
 	espeak_ng_STATUS status;
 	if ((status = ReadPhFile((void **)&phoneme_tab_data, "phontab", &phontab_size, context)) != ENS_OK)
 		return status;
-	if ((status = ReadPhFile((void **)&phoneme_index, "phonindex", NULL, context)) != ENS_OK)
+	if ((status = ReadPhFile((void **)&phoneme_index, PHONINDEX_FILE, NULL, context)) != ENS_OK)
 		return status;
 	if ((status = ReadPhFile((void **)&phondata_ptr, "phondata", &phondata_size, context)) != ENS_OK)
 		return status;
-	if ((status = ReadPhFile((void **)&tunes, "intonations", &length, context)) != ENS_OK)
+	if ((status = ReadPhFile((void **)&tunes, INTONATIONS_FILE, &length, context)) != ENS_OK)
 		return status;
 	wavefile_data = (unsigned char *)phondata_ptr;
 	n_tunes = length / sizeof(TUNE);

@@ -868,7 +868,12 @@ enum { RULE_STRING_MARGIN = 8 }; // worst-case bytes emitted for one input chara
 static void copy_rule_string(CompileContext *ctx, char *string, int *state_out)
 {
 	// state 0: conditional, 1=pre, 2=match, 3=post, 4=phonemes
-	char * const outbuf[5] = { ctx->rule_cond, ctx->rule_pre, ctx->rule_match, ctx->rule_post, ctx->rule_phonemes };
+	char *outbuf[5]; // filled below: Open Watcom (WYRMSPEAK DOS) wants constant initializers
+	outbuf[0] = ctx->rule_cond;
+	outbuf[1] = ctx->rule_pre;
+	outbuf[2] = ctx->rule_match;
+	outbuf[3] = ctx->rule_post;
+	outbuf[4] = ctx->rule_phonemes;
 	static const int next_state[5] = { 2, 2, 4, 4, 4 };
 	char *output;
 	char *p;
