@@ -1,3 +1,47 @@
+# WYRMSPEAK — eSpeak NG for DOS
+
+**WYRMSPEAK is a DOS fork of [eSpeak NG](https://github.com/espeak-ng/espeak-ng)**, made to give blind heroes a voice on a real 486, running WYRMDOS on the WYRM486M.
+
+It's made by Neil at SilverClaw Gaming in Buffalo, NY: one hacker with a dream, building with help from his AI crew. All the speech itself is eSpeak NG's work, built on Jonathan Duddington's original eSpeak. Huge thanks to everyone who made it. This fork only teaches it to live in DOS.
+
+> **Where things are:** the DOS work is on this **`wyrm-dos`** branch. `master` is kept as a clean copy of eSpeak NG.
+
+## Why
+
+On a WYRM, the whole computer should be usable by touch and sound: the front-panel knob, the keyboard and a voice. WYRMSPEAK is that voice. It reads the screen, the menus and the games out loud, so a blind hero can use the same machine as everyone else, and play alongside friends. Speech can always be turned off.
+
+## What works today
+
+- **The eSpeak NG engine builds and runs as a 32-bit DOS program** (Open Watcom, DOS/4GW).
+- **It speaks English in DOS**, and its output matches the same text spoken on Linux byte for byte.
+- **The Sound Blaster driver (WYRMSND)** plays speech as it's made and stops it instantly when the hero presses a key. Tested on Sound Blaster 16 at IRQ 5 and IRQ 10.
+- **It runs on WYRMDOS**, our FreeDOS-based DOS.
+
+## What's next
+
+- A small resident service, so games, the desktop and the BIOS screens can ask it to speak with one open, documented call (INT 2Fh), the way a program talks to a sound driver. Any program can use that call, and anyone can swap in their own build of WYRMSPEAK.
+- More word fixes (for example, saying "WYRM486M" as "WYRM four-eighty-six M"), and captions to match.
+
+## Building it
+
+Everything for DOS lives in [`wyrm/dos`](wyrm/dos):
+
+- **Engine and test programs:** in `wyrm/dos`, run `wmake` (Open Watcom 2.0).
+- **Voice data:** [`wyrm/dos/MKDATA.TXT`](wyrm/dos/MKDATA.TXT) shows how the English data is compiled from this repository's own `phsource` and `dictsource`, step by step.
+- **Notes:** [`wyrm/dos/README.TXT`](wyrm/dos/README.TXT).
+
+## License
+
+WYRMSPEAK is free software under the **GNU General Public License, version 3 or later**, the same as eSpeak NG (see [COPYING](COPYING)). Some parts carry their own compatible licenses: COPYING.UCD, COPYING.APACHE and COPYING.BSD2.
+
+The full source for every WYRMSPEAK build is here, and it ships on the disk with WYRMDOS. MBROLA voices are not included.
+
+---
+
+*The original eSpeak NG README follows, unchanged.*
+
+---
+
 # eSpeak NG Text-to-Speech
 
 - [Features](#features)
