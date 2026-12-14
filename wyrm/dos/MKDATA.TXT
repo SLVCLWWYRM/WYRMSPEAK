@@ -1,0 +1,34 @@
+MKDATA.TXT - how the WYRMSPEAK DOS voice data is made
+=====================================================
+The DATA folder is compiled from source files in this repository
+(phsource/ and dictsource/en_*). These are the exact steps bro used.
+Run them on any PC with a C compiler and CMake (Linux shown).
+
+1) Build the eSpeak NG compiler tool (same trimmed settings as DOS):
+     mkdir build && cd build
+     cmake .. -DUSE_ASYNC=OFF -DUSE_MBROLA=OFF -DUSE_LIBSONIC=OFF \
+              -DUSE_LIBPCAUDIO=OFF -DUSE_SPEECHPLAYER=OFF -DUSE_KLATT=ON \
+              -DENABLE_TESTS=OFF -DCMAKE_BUILD_TYPE=Release
+     make espeak-ng-bin
+     export ESPEAK_DATA_PATH=$PWD
+
+2) Compile the phoneme data and intonations:
+     cd ../phsource
+     ../build/src/espeak-ng --compile-intonations
+     ../build/src/espeak-ng --compile-phonemes
+
+3) Compile the English dictionary:
+     mkdir -p ../build/dictsource
+     cp ../dictsource/en_rules ../dictsource/en_list ../dictsource/en_emoji ../build/dictsource/
+     cd ../build/dictsource && ../src/espeak-ng --compile=en
+
+4) Copy to the DOS DATA folder with 8.3 names:
+     build/espeak-ng-data/en_dict      -> DATA\EN_DICT
+     build/espeak-ng-data/phondata     -> DATA\PHONDATA
+     build/espeak-ng-data/phontab      -> DATA\PHONTAB
+     build/espeak-ng-data/phonindex    -> DATA\PHONINDX
+     build/espeak-ng-data/intonations  -> DATA\INTONATI
+     espeak-ng-data/lang/gmw/en        -> DATA\LANG\GMW\EN
+
+Result (2026-12-13): about 900 KB. HELLO.WAV from this data is
+byte-identical between the Linux and DOS builds.
