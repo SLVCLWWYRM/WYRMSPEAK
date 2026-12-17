@@ -1,0 +1,6 @@
+data/
+build/
+sdkconfig
+sdkconfig.old
+hosttest/hosttest
+hosttest/*.wav
